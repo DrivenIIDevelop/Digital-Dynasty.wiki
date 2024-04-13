@@ -11,10 +11,6 @@ This API provides endpoints to manage financial transactions, track expenses, ge
 ### `POST /auth/signup/` Response
 ``` json
 {
-"user _id": 1,
-"username": "john_doe"
-"email": "john@example.com"
-"user_type": "regular",
 "message": "User signed up successfully"
 } 
 ```
