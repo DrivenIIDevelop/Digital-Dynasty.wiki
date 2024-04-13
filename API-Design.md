@@ -11,8 +11,11 @@ This API provides endpoints to manage financial transactions, track expenses, ge
 ### `POST /auth/signup/` Response
 ``` json
 {
-"message": "User signed up successfully"
-} 
+  "user_id": 1,
+  "username": "john_doe",
+  "email": "john@example.com",
+  "user_type": "regular",
+}
 ```
 
 
@@ -24,7 +27,6 @@ This API provides endpoints to manage financial transactions, track expenses, ge
 "email": "john@example.com"
 "user_ type": "regular"
 "access_token": "ey]hbGci0iJIUzI1NiIsIn5cCI6IkpXVCJ9.eyJ1c2VyX21kIjoxLCJ1c2VybmFtZ"
-"message": "Login successful"
 }
 ```
 
@@ -47,7 +49,6 @@ This API provides endpoints to manage financial transactions, track expenses, ge
   "address": "123 Main St",
   "zipcode": "90001",
   "phone": "123-456-7890",
-  "message": "User profile retrieved successfully"
 }
 ```
 
@@ -87,7 +88,6 @@ This API provides endpoints to manage financial transactions, track expenses, ge
 "client_id": 3,
 "invoice _date": "2024-03-28"
 "amount": 150.00,
-"message": "Invoice created successfully"
 }
 ]
 ```
@@ -136,7 +136,10 @@ This API provides endpoints to manage financial transactions, track expenses, ge
 ``` json
 {
   "expense_id": 3,
-  "message": "Expense created successfully"
+  "vendor_id": 3,
+  "expense_date": "2024-03-29",
+  "amount": 100.00,
+  "category": "Utilities"
 }
 ```
 
@@ -148,17 +151,6 @@ This API provides endpoints to manage financial transactions, track expenses, ge
   "expense_date": "2024-03-30",
   "amount": 75.00,
   "category": "Travel"
-}
-```
-
-## Financial Reports
-
-- **Generate Financial Reports**: `GET /reports/`
-
-### `GET /reports/` response
-``` json
-{
-  "message": "Financial reports generated successfully"
 }
 ```
 
@@ -194,8 +186,11 @@ This API provides endpoints to manage financial transactions, track expenses, ge
 ### `POST /payments/` response
 ``` json
 {
-  "payment_id": 3,
-  "message": "Payment recorded successfully"
+   "payment_id": 3,
+   "client_id": 3,
+   "payment_date": "2024-03-28",
+   "amount": 100.00,
+   "method": "credit_card"
 }
 ```
 
@@ -240,7 +235,9 @@ This API provides endpoints to manage financial transactions, track expenses, ge
 ``` json
 {
   "client_id": 3,
-  "message": "Client created successfully"
+  "name": "Client C",
+  "email": "clientB@example.com",
+  "phone": "123-456-7890"
 }
 ```
 
@@ -284,7 +281,9 @@ This API provides endpoints to manage financial transactions, track expenses, ge
 ``` json
 {
   "vendor_id": 3,
-  "message": "Vendor created successfully"
+  "name": "Vendor C",
+  "email": "vendorA@example.com",
+  "phone": "123-456-7890"
 }
 ```
 
