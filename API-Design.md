@@ -8,7 +8,19 @@ This API provides endpoints to manage financial transactions, track expenses, ge
 - **Login**: `POST /auth/login/`
 - **Logout**: `POST /auth/logout/`
 
-### `POST /auth/signup/` Response
+### `POST /auth/signup/` 
+
+Request
+``` json
+{
+  "full name": "john doe",
+  "username": "john_doe",
+  "email": "john@example.com",
+  "user_type": "regular",
+}
+```
+
+Response
 ``` json
 {
   "user_id": 1,
